@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Svetafor</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* Orqa fon rasmi */
+            background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70') no-repeat center/cover;
+        }
+
+        .container {
+            width: 130px;
+            background: rgba(0,0,0,0.85);
+            padding: 20px;
+            border-radius: 25px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.6);
+        }
+
+        .light {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin: 15px auto;
+            background: #333;
+            transition: 0.3s;
+            box-shadow: inset 0 0 10px #000;
+        }
+
+        .active.red {
+            background: red;
+            box-shadow: 0 0 25px red;
+        }
+
+        .active.yellow {
+            background: yellow;
+            box-shadow: 0 0 25px yellow;
+        }
+
+        .active.green {
+            background: lime;
+            box-shadow: 0 0 25px lime;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="red" class="light red"></div>
+    <div id="yellow" class="light yellow"></div>
+    <div id="green" class="light green"></div>
+</div>
+
+<script>
+    const red = document.getElementById("red");
+    const yellow = document.getElementById("yellow");
+    const green = document.getElementById("green");
+
+    function offAll() {
+        red.classList.remove("active");
+        yellow.classList.remove("active");
+        green.classList.remove("active");
+    }
+
+    function runTrafficLight() {
+        offAll();
+        red.classList.add("active");
+
+        setTimeout(() => {
+            offAll();
+            yellow.classList.add("active");
+
+            setTimeout(() => {
+                offAll();
+                green.classList.add("active");
+
+                setTimeout(() => {
+                    offAll();
+                    yellow.classList.add("active");
+
+                    setTimeout(runTrafficLight, 1000);
+                }, 3000);
+
+            }, 1000);
+
+        }, 3000);
+    }
+
+    runTrafficLight();
+</script>
+
+</body>
+</html>
